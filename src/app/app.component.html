@@ -1,0 +1,18 @@
+<div class="dashboard-container">
+  <app-header
+    [user]="currentUser"
+    (toggleSidebar)="toggleSidebar()"
+    (logout)="onLogout()">
+  </app-header>
+
+  <div class="dashboard-content">
+    <app-sidebar
+      [isOpen]="isSidebarOpen"
+      [userRole]="currentUser?.role || 'student'">
+    </app-sidebar>
+
+    <main class="main-content" [class.sidebar-closed]="!isSidebarOpen">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>

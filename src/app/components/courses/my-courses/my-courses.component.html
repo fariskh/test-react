@@ -1,0 +1,80 @@
+<div class="my-courses-container">
+  <div class="page-header">
+    <h1>My Courses</h1>
+    <p>Continue your learning journey</p>
+  </div>
+
+  <div class="filter-tabs">
+    <button 
+      *ngFor="let filter of ['all', 'in-progress', 'completed', 'not-started']"
+      class="filter-tab"
+      [class.active]="selectedFilter === filter"
+      (click)="filterCourses(filter)">
+      {{ filter === 'all' ? 'All Courses' : 
+         filter === 'in-progress' ? 'In Progress' :
+         filter === 'completed' ? 'Completed' :
+         'Not Started' }}
+    </button>
+  </div>
+
+  <div class="courses-grid">
+    <div *ngFor="let course of getFilteredCourses()" class="course-card">
+      <div class="course-thumbnail">
+        <img [src]="course.thumbnail" [alt]="course.title" class="thumbnail-img">
+        <div class="course-overlay">
+          <a [routerLink]="['/course', course.id]" class="continue-btn">
+            {{ course.status === 'completed' ? 'Review' : 
+               course.status === 'not-started' ? 'Start' : 'Continue' }}
+          </a>
+        </div>
+        <div class="status-badge" [class]="getStatusBadgeClass(course.status)">
+          {{ getStatusText(course.status) }}
+        </div>
+      </div>
+
+      <div class="course-content">
+        <h3 class="course-title">{{ course.title }}</h3>
+        <p class="instructor">by {{ course.instructor }}</p>
+
+        <div class="progress-section">
+          <div class="progress-info">
+            <span class="progress-text">Progress</span>
+            <span class="progress-percentage">{{ course.progress }}%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" [style.width.%]="course.progress"></div>
+          </div>
+          <div class="lessons-info">
+            {{ course.completedLessons }} of {{ course.totalLessons }} lessons completed
+          </div>
+        </div>
+
+        <div class="course-stats">
+          <div class="stat-item">
+            <span class="stat-label">Next Lesson:</span>
+            <span class="stat-value">{{ course.nextLesson }}</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Last Accessed:</span>
+            <span class="stat-value">{{ course.lastAccessed | date:'shortDate' }}</span>
+          </div>
+        </div>
+
+        <div class="course-actions">
+          <a [routerLink]="['/course', course.id]" class="primary-btn">
+            {{ course.status === 'completed' ? 'Review Course' : 
+               course.status === 'not-started' ? 'Start Learning' : 'Continue Learning' }}
+          </a>
+          <button class="secondary-btn">Download Certificate</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="getFilteredCourses().length === 0" class="empty-state">
+    <div class="empty-icon">📚</div>
+    <h3>No courses found</h3>
+    <p>You haven't enrolled in any courses yet.</p>
+    <a routerLink="/courses" class="explore-btn">Explore Courses</a>
+  </div>
+</div>

@@ -1,0 +1,138 @@
+<div class="course-detail-container" *ngIf="course">
+  <div class="course-hero">
+    <div class="hero-content">
+      <div class="breadcrumb">
+        <a routerLink="/courses">Courses</a> / {{ course.title }}
+      </div>
+      
+      <h1 class="course-title">{{ course.title }}</h1>
+      <p class="course-description">{{ course.description }}</p>
+      
+      <div class="course-meta">
+        <div class="meta-item">
+          <span class="meta-icon">👨‍🏫</span>
+          <span>{{ course.instructor }}</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-icon">⏱️</span>
+          <span>{{ course.duration }}</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-icon">👥</span>
+          <span>{{ course.students }} students</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-icon">⭐</span>
+          <span>{{ course.rating }} rating</span>
+        </div>
+      </div>
+      
+      <div class="course-tags">
+        <span *ngFor="let tag of course.tags" class="tag">{{ tag }}</span>
+      </div>
+      
+      <div class="course-level" [class]="getLevelBadgeClass(course.level)">
+        {{ course.level }}
+      </div>
+    </div>
+    
+    <div class="hero-media">
+      <img [src]="course.thumbnail" [alt]="course.title" class="course-image">
+      <div class="course-overlay">
+        <button class="play-button">▶</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="course-content">
+    <div class="main-content">
+      <div class="course-section">
+        <h2>About This Course</h2>
+        <p class="long-description">{{ course.longDescription }}</p>
+      </div>
+      
+      <div class="course-section">
+        <h2>Course Content</h2>
+        <div class="lessons-list">
+          <div *ngFor="let lesson of course.lessons; let i = index" 
+               class="lesson-item" 
+               [class.completed]="lesson.completed">
+            <div class="lesson-number">{{ i + 1 }}</div>
+            <div class="lesson-icon">{{ getLessonIcon(lesson.type) }}</div>
+            <div class="lesson-info">
+              <h4 class="lesson-title">{{ lesson.title }}</h4>
+              <span class="lesson-duration">{{ lesson.duration }}</span>
+            </div>
+            <div class="lesson-status">
+              <span *ngIf="lesson.completed" class="completed-icon">✅</span>
+              <span *ngIf="!lesson.completed" class="pending-icon">⏳</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="course-section">
+        <h2>What You'll Learn</h2>
+        <ul class="learning-objectives">
+          <li>Build modern web applications with Angular</li>
+          <li>Understand component architecture and data binding</li>
+          <li>Master services and dependency injection</li>
+          <li>Implement routing and navigation</li>
+          <li>Work with forms and validation</li>
+          <li>Deploy Angular applications</li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="sidebar-content">
+      <div class="course-card">
+        <div class="price-section">
+          <span class="current-price">${{ course.price }}</span>
+          <span class="original-price">$129.99</span>
+        </div>
+        
+        <div class="progress-section" *ngIf="course.progress !== undefined">
+          <div class="progress-label">
+            <span>Your Progress</span>
+            <span class="progress-percent">{{ course.progress }}%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" [style.width.%]="course.progress"></div>
+          </div>
+        </div>
+        
+        <div class="action-buttons">
+          <button *ngIf="course.progress === undefined" 
+                  class="enroll-btn" 
+                  (click)="onEnroll()">
+            Enroll Now
+          </button>
+          <button *ngIf="course.progress !== undefined" 
+                  class="continue-btn" 
+                  (click)="onContinueLearning()">
+            Continue Learning
+          </button>
+        </div>
+        
+        <div class="course-features">
+          <div class="feature-item">
+            <span class="feature-icon">📱</span>
+            <span>Mobile & Desktop Access</span>
+          </div>
+          <div class="feature-item">
+            <span class="feature-icon">🏆</span>
+            <span>Certificate of Completion</span>
+          </div>
+          <div class="feature-item">
+            <span class="feature-icon">♾️</span>
+            <span>Lifetime Access</span>
+          </div>
+          <div class="feature-item">
+            <span class="feature-icon">💬</span>
+            <span>Community Support</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

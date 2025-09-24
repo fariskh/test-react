@@ -1,0 +1,187 @@
+<div class="profile-container">
+  <div class="profile-header">
+    <div class="profile-avatar-section">
+      <div class="avatar-container">
+        <img [src]="currentUser?.avatar" [alt]="currentUser?.name" class="profile-avatar">
+        <button class="avatar-edit-btn" *ngIf="isEditing">
+          <input type="file" (change)="onFileSelect($event)" accept="image/*" class="file-input">
+          📷
+        </button>
+      </div>
+      <div class="profile-info">
+        <h1>{{ currentUser?.name }}</h1>
+        <p class="role-badge" [class]="'role-' + currentUser?.role">{{ currentUser?.role | titlecase }}</p>
+        <p class="join-date">Member since {{ currentUser?.createdAt | date:'MMMM yyyy' }}</p>
+      </div>
+    </div>
+    
+    <button class="edit-btn" (click)="toggleEdit()" *ngIf="!isEditing">
+      Edit Profile
+    </button>
+  </div>
+
+  <div class="profile-content">
+    <div class="profile-form-section">
+      <h2>Personal Information</h2>
+      
+      <form [formGroup]="profileForm" (ngSubmit)="onSubmit()" class="profile-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <input
+              type="text"
+              id="name"
+              formControlName="name"
+              class="form-input"
+              [readonly]="!isEditing"
+              [class.readonly]="!isEditing"
+            >
+          </div>
+          
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input
+              type="email"
+              id="email"
+              formControlName="email"
+              class="form-input"
+              [readonly]="!isEditing"
+              [class.readonly]="!isEditing"
+            >
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="bio">Bio</label>
+          <textarea
+            id="bio"
+            formControlName="bio"
+            class="form-textarea"
+            placeholder="Tell us about yourself..."
+            [readonly]="!isEditing"
+            [class.readonly]="!isEditing"
+            rows="4"
+          ></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input
+              type="tel"
+              id="phone"
+              formControlName="phone"
+              class="form-input"
+              placeholder="+1 (555) 123-4567"
+              [readonly]="!isEditing"
+              [class.readonly]="!isEditing"
+            >
+          </div>
+          
+          <div class="form-group">
+            <label for="location">Location</label>
+            <input
+              type="text"
+              id="location"
+              formControlName="location"
+              class="form-input"
+              placeholder="City, Country"
+              [readonly]="!isEditing"
+              [class.readonly]="!isEditing"
+            >
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="website">Website</label>
+          <input
+            type="url"
+            id="website"
+            formControlName="website"
+            class="form-input"
+            placeholder="https://yourwebsite.com"
+            [readonly]="!isEditing"
+            [class.readonly]="!isEditing"
+          >
+        </div>
+
+        <div class="form-actions" *ngIf="isEditing">
+          <button type="button" class="cancel-btn" (click)="toggleEdit()">
+            Cancel
+          </button>
+          <button type="submit" class="save-btn" [disabled]="profileForm.invalid || isLoading">
+            <span *ngIf="!isLoading">Save Changes</span>
+            <span *ngIf="isLoading">Saving...</span>
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <div class="profile-stats-section">
+      <h2>Learning Statistics</h2>
+      
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-icon">📚</div>
+          <div class="stat-content">
+            <h3>{{ currentUser?.enrolledCourses?.length || 0 }}</h3>
+            <p>Courses Enrolled</p>
+          </div>
+        </div>
+        
+        <div class="stat-item">
+          <div class="stat-icon">✅</div>
+          <div class="stat-content">
+            <h3>8</h3>
+            <p>Courses Completed</p>
+          </div>
+        </div>
+        
+        <div class="stat-item">
+          <div class="stat-icon">🏆</div>
+          <div class="stat-content">
+            <h3>12</h3>
+            <p>Certificates Earned</p>
+          </div>
+        </div>
+        
+        <div class="stat-item">
+          <div class="stat-icon">⭐</div>
+          <div class="stat-content">
+            <h3>4.8</h3>
+            <p>Average Rating</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="achievements-section">
+        <h3>Recent Achievements</h3>
+        <div class="achievements-list">
+          <div class="achievement-item">
+            <span class="achievement-icon">🥇</span>
+            <div class="achievement-info">
+              <h4>Angular Expert</h4>
+              <p>Completed Advanced Angular Course</p>
+            </div>
+          </div>
+          
+          <div class="achievement-item">
+            <span class="achievement-icon">📈</span>
+            <div class="achievement-info">
+              <h4>Quick Learner</h4>
+              <p>Completed 3 courses this month</p>
+            </div>
+          </div>
+          
+          <div class="achievement-item">
+            <span class="achievement-icon">🎯</span>
+            <div class="achievement-info">
+              <h4>Perfect Score</h4>
+              <p>Scored 100% on final exam</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

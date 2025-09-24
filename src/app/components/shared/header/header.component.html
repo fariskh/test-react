@@ -1,0 +1,68 @@
+<header class="header">
+  <div class="header-left">
+    <button class="menu-button" (click)="onToggleSidebar()">
+      <span class="hamburger"></span>
+    </button>
+    
+    <div class="logo">
+      <span class="logo-icon">📚</span>
+      <span class="logo-text">LearnHub</span>
+    </div>
+  </div>
+
+  <div class="header-center">
+    <div class="search-container">
+      <input type="text" placeholder="Search courses, instructors..." class="search-input">
+      <button class="search-button">🔍</button>
+    </div>
+  </div>
+
+  <div class="header-right">
+    <button class="notification-btn">
+      <span class="notification-icon">🔔</span>
+      <span class="notification-badge">3</span>
+    </button>
+
+    <div class="user-menu" [class.active]="showUserMenu">
+      <button class="user-button" (click)="toggleUserMenu()">
+        <img [src]="user?.avatar" [alt]="user?.name" class="user-avatar">
+        <span class="user-name">{{ user?.name }}</span>
+        <span class="dropdown-arrow">▼</span>
+      </button>
+
+      <div class="user-dropdown" *ngIf="showUserMenu">
+        <div class="user-info">
+          <img [src]="user?.avatar" [alt]="user?.name" class="dropdown-avatar">
+          <div>
+            <div class="dropdown-name">{{ user?.name }}</div>
+            <div class="dropdown-email">{{ user?.email }}</div>
+          </div>
+        </div>
+        
+        <div class="dropdown-divider"></div>
+        
+        <a routerLink="/profile" class="dropdown-item">
+          <span>👤</span>
+          Profile Settings
+        </a>
+        
+        <a routerLink="/my-courses" class="dropdown-item">
+          <span>📚</span>
+          My Courses
+        </a>
+        
+        <a routerLink="/achievements" class="dropdown-item">
+          <span>🏆</span>
+          Achievements
+        </a>
+        
+        <div class="dropdown-divider"></div>
+        
+        <button class="dropdown-item logout-btn" (click)="onLogout()">
+          <span>🚪</span>
+          Sign Out
+        </button>
+      </div>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,19 @@
+<nav class="sidebar" [class.open]="isOpen">
+  <div class="sidebar-content">
+    <div class="nav-section">
+      <h3 class="section-title" *ngIf="isOpen">Main Navigation</h3>
+      <ul class="nav-list">
+        <li *ngFor="let item of getFilteredMenuItems()" class="nav-item">
+          <a [routerLink]="item.route" 
+             routerLinkActive="active" 
+             class="nav-link"
+             [title]="item.label">
+            <span class="nav-icon">{{ item.icon }}</span>
+            <span class="nav-label" *ngIf="isOpen">{{ item.label }}</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+   </div>
+</nav>

@@ -1,0 +1,42 @@
+<div class="content-header">
+  <h1>Welcome back, {{ currentUser?.name }}!</h1>
+  <p class="subtitle">Ready to continue your learning journey?</p>
+</div>
+
+<div class="dashboard-grid">
+  <div class="stats-cards">
+    <div class="stat-card">
+      <div class="stat-icon">📚</div>
+      <div class="stat-info">
+        <h3>12</h3>
+        <p>Enrolled Courses</p>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon">🏆</div>
+      <div class="stat-info">
+        <h3>8</h3>
+        <p>Completed</p>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon">⏱️</div>
+      <div class="stat-info">
+        <h3>24h</h3>
+        <p>Learning Time</p>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon">🎯</div>
+      <div class="stat-info">
+        <h3>85%</h3>
+        <p>Average Score</p>
+      </div>
+    </div>
+  </div>
+
+  <app-course-list></app-course-list>
+</div>

@@ -1,0 +1,74 @@
+<div class="course-list-container">
+  <div class="section-header">
+    <h2>My Courses</h2>
+    <a routerLink="/courses" class="view-all-btn">View All Courses</a>
+  </div>
+
+  <div class="courses-grid">
+    <div *ngFor="let course of courses" class="course-card">
+      <div class="course-thumbnail">
+        <img [src]="course.thumbnail" [alt]="course.title" class="thumbnail-img">
+        <div class="course-overlay">
+          <button class="play-btn">▶</button>
+        </div>
+        <div class="course-level" [class]="getLevelBadgeClass(course.level)">
+          {{ course.level }}
+        </div>
+      </div>
+
+      <div class="course-content">
+        <div class="course-header">
+          <h3 class="course-title">{{ course.title }}</h3>
+          <div class="course-rating">
+            <span class="star">⭐</span>
+            <span class="rating-value">{{ course.rating }}</span>
+          </div>
+        </div>
+
+        <p class="course-description">{{ course.description }}</p>
+
+        <div class="course-meta">
+          <div class="instructor">
+            <span class="instructor-icon">👨‍🏫</span>
+            <span>{{ course.instructor }}</span>
+          </div>
+          <div class="duration">
+            <span class="duration-icon">⏱️</span>
+            <span>{{ course.duration }}</span>
+          </div>
+          <div class="students">
+            <span class="students-icon">👥</span>
+            <span>{{ course.students }} students</span>
+          </div>
+        </div>
+
+        <div class="course-tags">
+          <span *ngFor="let tag of course.tags" class="tag">{{ tag }}</span>
+        </div>
+
+        <div class="course-progress" *ngIf="course.progress !== undefined">
+          <div class="progress-label">
+            <span>Progress</span>
+            <span class="progress-percentage">{{ course.progress }}%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" [style.width.%]="course.progress"></div>
+          </div>
+        </div>
+
+        <div class="course-footer">
+          <div class="price">
+            <span class="currency">$</span>
+            <span class="amount">{{ course.price }}</span>
+          </div>
+          <button class="continue-btn" *ngIf="course.progress !== undefined">
+            Continue Learning
+          </button>
+          <button class="enroll-btn" *ngIf="course.progress === undefined">
+            Enroll Now
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
